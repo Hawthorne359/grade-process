@@ -1,0 +1,18 @@
+# 特莱恩工学院成绩处理工具 - Web版本依赖包
+
+# Web框架
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# 内嵌浏览器
+pywebview>=4.4.0
+
+# 数据处理 (现有依赖)
+pandas>=1.5.0,<3.0.0
+openpyxl>=3.0.0
+xlrd>=2.0.0
+pyxlsb>=1.0.9
+xlsxwriter>=3.0.0
+
+# 其他工具
+requests>=2.28.0

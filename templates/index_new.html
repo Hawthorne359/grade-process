@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特莱恩工学院成绩处理工具 v5.2.2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_new.css') }}?v=5.2.2">
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <img src="{{ url_for('static', filename='images/横向院徽.png') }}" alt="院徽" class="logo" onerror="this.style.display='none'">
+                        <div class="app-info">
+                            <h2 class="app-name">成绩处理器</h2>
+                            <span class="app-version">v5.2.2</span>
+                        </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-section="files">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📁</span>
+                            <span class="nav-text">文件设置</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="settings">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            <span class="nav-text">参数配置</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="mappings">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">🔄</span>
+                            <span class="nav-text">成绩映射</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="logs">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📋</span>
+                            <span class="nav-text">日志查看</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="about">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">ℹ️</span>
+                            <span class="nav-text">关于软件</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="help">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">❓</span>
+                            <span class="nav-text">帮助文档</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="author-info" title="本软件作者">
+                    <div class="author-avatar-container">
+                        <div class="avatar-outer-ring">
+                            <div class="avatar-inner-ring">
+                                <img src="{{ url_for('static', filename='images/autherlogo.png') }}" alt="作者" class="author-avatar" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="author-details">
+                        <div class="author-name">张邵涵</div>
+                        <div class="author-role">软件作者</div>
+                        <div class="author-school">特莱恩工学院 2022级网络工程</div>
+                        <div class="author-email">zhangshaohan359@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <div class="main-layout">
+            <!-- 顶部栏 -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <span class="hamburger"></span>
+                    </button>
+                    <h1 class="page-title">陕西理工大学特莱恩工学院绩点分数处理系统</h1>
+                </div>
+            <div class="top-bar-right">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="statusText">系统就绪，等待用户操作</span>
+                </div>
+            </div>
+            </header>
+
+            <!-- 内容区域 -->
+            <main class="content-area">
+                <div class="content-wrapper">
+                    <!-- 文件设置与处理页面 -->
+                    <div class="page-section active" id="files-section">
+                        <div class="page-header">
+                            <h2 class="page-title">📁 文件处理</h2>
+                            <p class="page-description">配置文件路径并开始处理</p>
+                        </div>
+                        
+                        <div class="cards-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">输入文件</h3>
+                                </div>
+                                <div class="card-content">
+        <div class="input-group">
+            <label for="inputFolder" class="input-label">中方成绩文件夹</label>
+            <div class="file-input-container">
+                <input type="text" id="inputFolder" class="file-input" placeholder="选择包含中方成绩单的文件夹">
+                <button type="button" class="browse-btn" onclick="selectFolder('input')">浏览</button>
+            </div>
+        </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="usGradesFolder" class="input-label">美方成绩文件夹</label>
+                                        <div class="file-input-container">
+                                            <input type="text" id="usGradesFolder" class="file-input" placeholder="选择包含美方成绩单的文件夹">
+                                            <button type="button" class="browse-btn" onclick="selectFolder('us')">浏览</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="idMappingPath" class="input-label">学号映射文件</label>
+                                        <div class="file-input-container">
+                                            <input type="text" id="idMappingPath" class="file-input" placeholder="选择中美学号对应关系文件">
+                                            <button type="button" class="browse-btn" onclick="selectFile('mapping')">浏览</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">输出设置</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="input-group">
+                                        <label for="outputFolder" class="input-label">输出文件夹</label>
+                                        <div class="file-input-container">
+                                            <input type="text" id="outputFolder" class="file-input" placeholder="选择处理结果的保存位置">
+                                            <button type="button" class="browse-btn" onclick="selectFolder('output')">浏览</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="filenameTemplate" class="input-label">文件名模板</label>
+                                        <input type="text" id="filenameTemplate" class="file-input-long" value="{basename}加权分数绩点.xlsx" placeholder="输入文件名模板">
+                                        <small class="input-help">占位符: {basename}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 处理控制区域 -->
+                        <div class="card processing-card">
+                            <div class="card-header">
+                                <h3 class="card-title">处理控制</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="processing-actions">
+                                    <div class="action-buttons">
+                                        <button type="button" class="btn btn-secondary" onclick="saveConfig()">保存配置</button>
+                                        <button type="button" class="btn btn-secondary" onclick="restoreDefaultConfig()">恢复默认</button>
+                                        <button type="button" class="btn btn-secondary" onclick="openLogViewer()">查看日志</button>
+                                    </div>
+                                    <div class="main-action">
+                                        <button type="button" class="btn btn-primary btn-large" id="processBtn" onclick="startProcessing()">开始处理</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-container" id="progressCard" style="display: none;">
+                                    <div class="progress-title">处理进度</div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progressFill"></div>
+                                    </div>
+                                    <div class="progress-text" id="progressText">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 参数配置页面 -->
+                    <div class="page-section" id="settings-section">
+                        <div class="page-header">
+                            <h2 class="page-title">⚙️ 参数配置</h2>
+                            <p class="page-description">设置权重、过滤选项和处理模式</p>
+                        </div>
+                        
+                        <div class="cards-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">权重设置</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="weight-settings">
+                                        <div class="weight-row">
+                                            <label class="weight-label">成绩权重：</label>
+                                            <div class="weight-inputs">
+                                                <div class="weight-item">
+                                                    <label>中方</label>
+                                                    <input type="number" id="cnWeight" class="weight-input" value="0.7" step="0.1" min="0" max="1">
+                                                </div>
+                                                <div class="weight-item">
+                                                    <label>美方</label>
+                                                    <input type="number" id="usWeight" class="weight-input" value="0.3" step="0.1" min="0" max="1">
+                                                </div>
+                                                <div class="weight-item">
+                                                    <label>中美融合</label>
+                                                    <input type="number" id="sinoWeight" class="weight-input" value="0.1" step="0.1" min="0" max="1">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="weight-option">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="sameWeightsForGpa" checked>
+                                                <span class="checkmark"></span>
+                                                成绩与绩点同用权重
+                                            </label>
+                                        </div>
+                                        <div class="gpa-weights" id="gpaWeights" style="display: none;">
+                                            <label class="weight-label">绩点权重：</label>
+                                            <div class="weight-inputs">
+                                                <div class="weight-item">
+                                                    <label>中方</label>
+                                                    <input type="number" id="gpaCnWeight" class="weight-input" value="0.7" step="0.1" min="0" max="1">
+                                                </div>
+                                                <div class="weight-item">
+                                                    <label>美方</label>
+                                                    <input type="number" id="gpaUsWeight" class="weight-input" value="0.3" step="0.1" min="0" max="1">
+                                                </div>
+                                                <div class="weight-item">
+                                                    <label>中美融合</label>
+                                                    <input type="number" id="gpaSinoWeight" class="weight-input" value="0.1" step="0.1" min="0" max="1">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">过滤选项</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="filter-settings">
+                                        <div class="filter-row">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="skipHuankao" checked>
+                                                <span class="checkmark"></span>
+                                                剔除缓考
+                                            </label>
+                                            <div class="missing-strategy">
+                                                <label>缺失处理：</label>
+                                                <select id="missingStrategy" class="strategy-select">
+                                                    <option value="置0">置0</option>
+                                                    <option value="报错">报错</option>
+                                                    <option value="跳过">跳过</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="retake-settings">
+                                            <label class="retake-label">剔除重修：</label>
+                                            <div class="retake-options">
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="skipCnRetake" checked>
+                                                    <span class="checkmark"></span>
+                                                    中方重修
+                                                </label>
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="skipUsRetake" checked>
+                                                    <span class="checkmark"></span>
+                                                    美方重修
+                                                </label>
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="skipRetake" checked>
+                                                    <span class="checkmark"></span>
+                                                    统一重修
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="elective-settings">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="limitElectiveCredits" checked>
+                                                <span class="checkmark"></span>
+                                                限制通识选修课学分
+                                            </label>
+                                            <div class="elective-input">
+                                                <label>最大学分：</label>
+                                                <input type="number" id="maxElectiveCredits" class="credits-input" value="6" min="1" max="20">
+                                                <span class="help-text">（防止学生通过大量通识选修课拉高绩点）</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">处理模式</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="mode-settings">
+                                        <div class="mode-row">
+                                            <label>处理模式：</label>
+                                            <select id="processingMode" class="mode-select">
+                                                <option value="完整模式">完整模式</option>
+                                                <option value="中方模式">中方模式</option>
+                                            </select>
+                                        </div>
+                                        <div class="cn-output-settings" id="cnOutputSettings" style="display: none;">
+                                            <label>输出方式：</label>
+                                            <select id="cnModeOutputType" class="output-select">
+                                                <option value="完整输出">完整输出</option>
+                                                <option value="筛选输出">筛选输出</option>
+                                            </select>
+                                        </div>
+                                        <div class="decimals-setting">
+                                            <label>小数位数：</label>
+                                            <input type="number" id="decimals" class="decimals-input" value="2" min="0" max="6">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">课程识别</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="recognition-settings">
+                                        <div class="recognition-row">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="autoRecognize" checked>
+                                                <span class="checkmark"></span>
+                                                自动识别课程类型
+                                            </label>
+                                            <span class="help-text">（缺少'新分类'列时，根据课程名称自动识别中美融合课/中方课）</span>
+                                        </div>
+                                        <div class="special-courses-section">
+                                            <div class="special-courses-header">
+                                                <label>特殊处理名单：</label>
+                                                <button type="button" class="btn btn-secondary btn-small" onclick="openSpecialCoursesManager()">管理名单</button>
+                                            </div>
+                                            <div class="special-courses-info">
+                                                <span class="help-text">处理纯英文名的中方课程，需要特殊处理的课程代码名单</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 成绩映射页面 -->
+                    <div class="page-section" id="mappings-section">
+                        <div class="page-header">
+                            <h2 class="page-title">🔄 成绩映射</h2>
+                            <p class="page-description">配置成绩等级与分数的对应关系</p>
+                        </div>
+                        
+                        <div class="cards-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">中方成绩映射</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="mapping-table-container">
+                                        <table class="mapping-table" id="cnMappingTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>成绩等级</th>
+                                                    <th>对应分数</th>
+                                                    <th>操作</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>优秀</td>
+                                                    <td>95</td>
+                                                    <td><button class="btn-small btn-secondary" onclick="editMapping('cn_to_score', '优秀', 95)">编辑</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>良好</td>
+                                                    <td>85</td>
+                                                    <td><button class="btn-small btn-secondary" onclick="editMapping('cn_to_score', '良好', 85)">编辑</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>中等</td>
+                                                    <td>75</td>
+                                                    <td><button class="btn-small btn-secondary" onclick="editMapping('cn_to_score', '中等', 75)">编辑</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>及格</td>
+                                                    <td>65</td>
+                                                    <td><button class="btn-small btn-secondary" onclick="editMapping('cn_to_score', '及格', 65)">编辑</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>不及格</td>
+                                                    <td>30</td>
+                                                    <td><button class="btn-small btn-secondary" onclick="editMapping('cn_to_score', '不及格', 30)">编辑</button></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <button class="btn btn-primary" onclick="addMapping('cn_to_score')">添加映射</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">美方成绩映射</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="mapping-tabs">
+                                        <div class="tab-buttons">
+                                            <button class="tab-btn active" onclick="switchMappingTab('score')">分数映射</button>
+                                            <button class="tab-btn" onclick="switchMappingTab('point')">绩点映射</button>
+                                        </div>
+                                        
+                                        <div class="tab-content">
+                                            <div class="tab-panel active" id="scoreTab">
+                                                <table class="mapping-table" id="usScoreMappingTable">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>成绩等级</th>
+                                                            <th>对应分数</th>
+                                                            <th>操作</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>A</td>
+                                                            <td>95</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_score', 'A', 95)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>B+</td>
+                                                            <td>88</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_score', 'B+', 88)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>B</td>
+                                                            <td>83</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_score', 'B', 83)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>C+</td>
+                                                            <td>78</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_score', 'C+', 78)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>C</td>
+                                                            <td>73</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_score', 'C', 73)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>D+</td>
+                                                            <td>68</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_score', 'D+', 68)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>D</td>
+                                                            <td>63</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_score', 'D', 63)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>F</td>
+                                                            <td>50</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_score', 'F', 50)">编辑</button></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <button class="btn btn-primary" onclick="addMapping('us_to_score')">添加映射</button>
+                                            </div>
+                                            
+                                            <div class="tab-panel" id="pointTab">
+                                                <table class="mapping-table" id="usPointMappingTable">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>成绩等级</th>
+                                                            <th>对应绩点</th>
+                                                            <th>操作</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>A</td>
+                                                            <td>4.0</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_point', 'A', 4.0)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>B+</td>
+                                                            <td>3.5</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_point', 'B+', 3.5)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>B</td>
+                                                            <td>3.0</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_point', 'B', 3.0)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>C+</td>
+                                                            <td>2.5</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_point', 'C+', 2.5)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>C</td>
+                                                            <td>2.0</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_point', 'C', 2.0)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>D+</td>
+                                                            <td>1.5</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_point', 'D+', 1.5)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>D</td>
+                                                            <td>1.0</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_point', 'D', 1.0)">编辑</button></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>F</td>
+                                                            <td>0.0</td>
+                                                            <td><button class="btn-small btn-secondary" onclick="editMapping('us_to_point', 'F', 0.0)">编辑</button></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <button class="btn btn-primary" onclick="addMapping('us_to_point')">添加映射</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">映射管理</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="mapping-actions">
+                                    <button class="btn btn-secondary" onclick="loadMappings()">重新加载</button>
+                                    <button class="btn btn-secondary" onclick="saveMappings()">保存映射</button>
+                                    <button class="btn btn-secondary" onclick="resetMappings()">恢复默认</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- 日志查看器页面 -->
+                    <div class="page-section" id="logs-section">
+                        <div class="page-header">
+                            <h2 class="page-title">📋 日志查看器</h2>
+                            <p class="page-description">查看和管理处理日志</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">历史日志文件</h3>
+                                <button class="btn btn-secondary" onclick="refreshLogList()">刷新列表</button>
+                            </div>
+                            <div class="card-content">
+                                <div class="log-list-container">
+                                    <table class="log-table" id="logTable">
+                                        <thead>
+                                            <tr>
+                                                <th>文件名</th>
+                                                <th>创建时间</th>
+                                                <th>大小</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="logTableBody">
+                                            <!-- 日志列表将通过JavaScript动态加载 -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="log-actions">
+                                    <button class="btn btn-secondary" onclick="clearAllLogs()">清空所有日志</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 帮助文档页面 -->
+                    <div class="page-section" id="help-section">
+                        <div class="page-header">
+                            <h2 class="page-title">❓ 帮助文档</h2>
+                            <p class="page-description">系统使用说明和常见问题</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title text-center">系统使用帮助</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="help-content">
+                                    <h4>【文件准备】</h4>
+                                    <p>1. 中方成绩单（按班级导出）：</p>
+                                    <ul>
+                                        <li>必需列：学号、姓名、课程名称、最终成绩、考试情况、绩点</li>
+                                        <li>可选列：新分类(1=中美融合,2=中方)、修读类别</li>
+                                        <li>格式：支持.xlsx/.xls/.xlsb/.xlsm（自动识别格式）</li>
+                                    </ul>
+                                    
+                                    <p>2. 美方成绩单：</p>
+                                    <ul>
+                                        <li>必需列：id_num(美方学号)、grade_cde(字母成绩)</li>
+                                        <li>新增列：repeat flag(重修标记，空值表示首次修读，'repeat'表示重修)</li>
+                                        <li>格式：支持.xlsx/.xls/.xlsb/.xlsm（自动识别格式）</li>
+                                        <li>支持：春季、夏季、秋季学期多个文件，选择文件夹导入</li>
+                                    </ul>
+                                    
+                                    <p>3. 学号映射文件：</p>
+                                    <ul>
+                                        <li>必需列：学号(中方学号)、ID(美方学号)</li>
+                                        <li>格式：支持.xlsx/.xls/.xlsb/.xlsm（自动识别格式）</li>
+                                    </ul>
+                                    
+                                    <h4>【处理模式】</h4>
+                                    <p>• 完整模式：需要美方成绩单，计算所有学生的完整成绩</p>
+                                    <p>• 中方模式：不处理美方成绩，仅使用中方和中美融合成绩计算</p>
+                                    
+                                    <h4>【权重设置】</h4>
+                                    <p>• 成绩权重：中方/美方/中美融合课程的权重比例</p>
+                                    <p>• 成绩与绩点同用权重：勾选时绩点使用相同权重；取消勾选可单独设置绩点权重</p>
+                                    
+                                    <h4>【过滤选项】</h4>
+                                    <p>• 剔除缓考：过滤掉考试情况为'缓考'的记录</p>
+                                    <p>• 剔除重修：</p>
+                                    <ul>
+                                        <li>中方重修：过滤掉中方成绩单中修读类别为'重修'的记录</li>
+                                        <li>美方重修：过滤掉美方成绩单中repeat flag为'repeat'的记录</li>
+                                        <li>统一重修：同时控制中方重修和美方重修</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="help-download">
+                                    <h4>【示例文件下载】</h4>
+                                    <p>获取示例文件，了解正确的文件格式和数据结构</p>
+                                    <div class="download-info">
+                                        <div class="download-item">
+                                            <label>百度网盘链接：</label>
+                                            <input type="text" value="https://pan.baidu.com/s/1AKAH2EIdVNDoAyITK74zUA" readonly>
+                                            <button class="btn btn-secondary" onclick="copyToClipboard('https://pan.baidu.com/s/1AKAH2EIdVNDoAyITK74zUA')">复制</button>
+                                        </div>
+                                        <div class="download-item">
+                                            <label>提取码：</label>
+                                            <input type="text" value="JDXT" readonly>
+                                            <button class="btn btn-secondary" onclick="copyToClipboard('JDXT')">复制</button>
+                                        </div>
+                                        <button class="btn btn-primary" onclick="openBaiduLink()">打开浏览器下载</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关于软件页面 -->
+                    <div class="page-section" id="about-section">
+                        <div class="page-header">
+                            <h2 class="page-title">ℹ️ 关于软件</h2>
+                            <p class="page-description">软件信息与联系方式</p>
+                        </div>
+                        
+                        <!-- 软件信息卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">软件信息</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="software-info">
+                                    <div class="info-item">
+                                        <label>软件名称：</label>
+                                        <span>特莱恩工学院成绩处理工具</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>版本号：</label>
+                                        <span>v5.2.2（开源版，无需激活）</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>开源协议：</label>
+                                        <span>MIT</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>开发者：</label>
+                                        <span>张邵涵</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>学校：</label>
+                                        <span>特莱恩工学院 2022级网络工程</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>联系方式：</label>
+                                        <span>zhangshaohan359@gmail.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast通知容器 -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">标题</h3>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                内容
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button type="button" class="btn btn-primary" onclick="closeModal()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 映射编辑模态框 -->
+    <div class="modal" id="mappingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="mappingModalTitle">编辑映射</h3>
+                <span class="modal-close" onclick="closeMappingModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="mapping-edit-form">
+                    <div class="form-group">
+                        <label for="mappingKey">成绩等级：</label>
+                        <input type="text" id="mappingKey" class="form-input" placeholder="输入成绩等级">
+                    </div>
+                    <div class="form-group">
+                        <label for="mappingValue">对应值：</label>
+                        <input type="number" id="mappingValue" class="form-input" placeholder="输入对应分数或绩点" step="0.1">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeMappingModal()">取消</button>
+                <button type="button" class="btn btn-primary" onclick="saveMapping()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 特殊处理名单管理器模态框 -->
+    <div class="modal" id="specialCoursesModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">特殊处理课程代码管理</h3>
+                <span class="modal-close" onclick="closeSpecialCoursesModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- 特殊课程代码管理器内容将由JavaScript动态生成 -->
+                <div id="specialCoursesManagerContent">
+                    <!-- 内容由openSpecialCoursesManager()函数生成 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeSpecialCoursesModal()">取消</button>
+                <button type="button" class="btn btn-primary" onclick="saveSpecialCourses()">保存并关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 进度条模态框 -->
+    <div id="progressModal" class="modal" style="display: none;">
+        <div class="modal-content progress-modal">
+            <div class="progress-header">
+                <h3>正在处理成绩数据</h3>
+                <p class="progress-subtitle">请稍候，正在为您计算成绩...</p>
+            </div>
+            
+            <div class="progress-container">
+                <!-- 现代进度条设计 -->
+                <div class="modern-progress-wrapper">
+                    <!-- 主进度条 -->
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progressBarFill">
+                                <div class="progress-wave"></div>
+                                <div class="progress-particles">
+                                    <div class="particle"></div>
+                                    <div class="particle"></div>
+                                    <div class="particle"></div>
+                                    <div class="particle"></div>
+                                    <div class="particle"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress-percentage" id="progressPercent">0%</div>
+                    </div>
+                    
+                    <!-- 圆形进度指示器 -->
+                    <div class="circular-indicator">
+                        <div class="circle-progress">
+                            <svg class="progress-ring" width="80" height="80">
+                                <circle class="progress-ring-bg" 
+                                        stroke="rgba(255,255,255,0.2)" 
+                                        stroke-width="4" 
+                                        fill="transparent" 
+                                        r="36" 
+                                        cx="40" 
+                                        cy="40"/>
+                                <circle class="progress-ring-fill" 
+                                        stroke="url(#modernGradient)" 
+                                        stroke-width="4" 
+                                        fill="transparent" 
+                                        r="36" 
+                                        cx="40" 
+                                        cy="40" 
+                                        stroke-dasharray="226.19" 
+                                        stroke-dashoffset="226.19"/>
+                            </svg>
+                            <defs>
+                                <linearGradient id="modernGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#5b73ff;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ff6b9d;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 进度信息 -->
+                <div class="progress-info">
+                    <div class="progress-status" id="progressStatus">准备开始处理...</div>
+                    <div class="progress-details" id="progressDetails">正在初始化...</div>
+                </div>
+                
+                <!-- 现代动画装饰 -->
+                <div class="modern-animation">
+                    <div class="floating-shapes">
+                        <div class="shape shape-1"></div>
+                        <div class="shape shape-2"></div>
+                        <div class="shape shape-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="{{ url_for('static', filename='js/app_new.js') }}?v=5.2.2"></script>
+</body>
+</html>
+
