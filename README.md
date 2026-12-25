@@ -2,7 +2,7 @@
 
 Grade processing tool for Trine Institute, Shaanxi University of Technology.
 
-把中方成绩单、美方成绩单和学号映射表合成一张班级加权分数绩点表。本仓库是可直接运行的开源版本，**不需要激活码**。
+把中方成绩单、美方成绩单和学号映射表合成一张班级加权分数绩点表。本仓库是可直接运行的公开版本，**不需要激活码**。
 
 作者：[张邵涵](https://github.com/Hawthorne359)（陕西理工大学特莱恩工学院 2022 级网络工程）。本工具最初为学院成绩处理场景编写。
 
@@ -40,6 +40,6 @@ python main.py
 
 ## 协议
 
-本项目以 [MIT License](LICENSE) 发布。© 2025-2026 张邵涵。
+本项目以 [MIT + No Capture License (MITNC-1.1)](LICENSE) 发布。© 2025-2026 张邵涵。
 
-原先内部使用时带有激活校验，公开版本已全部移除，可自由使用、修改和再分发，只要保留版权声明。
+这是一份源码可得许可（非 OSI 开源）：非 Excluded Party 可在保留完整许可证与版权声明的前提下使用、修改和再分发；Excluded Party 及其相关用途不获授权。详情见 `LICENSE`。原先内部使用时带有激活校验，公开版本已全部移除。
